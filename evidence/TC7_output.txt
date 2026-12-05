@@ -1,0 +1,31 @@
+SHA256 academic-publisher.ts = a3447480906e2a793b01b83bc9b90d95c7c9a40ee6e6850b8b971bf1890e381d
+KHÔNG ĐỔI so với lúc đóng băng: a3447480906e2a793b01b83bc9b90d95c7c9a40ee6e6850b8b971bf1890e381d  src/publisher/academic-publisher.ts  (đóng băng lúc 2026-12-05T04:56:18.170Z)
+[publisher] Xong: 10 đã xác nhận, 0 không có queue nhận
+
+=== Ma trận event_id × subscriber ===
+event_id          finance-sub       notification-sub  analytics-sub     audit-sub         
+b76c62d0          ACK               ACK               ACK               ACK               
+b3683433          ACK               ACK               ACK               ACK               
+21237b58          ACK               ACK               ACK               ACK               
+615e43f8          ACK               ACK               ACK               ACK               
+eb1fef68          ACK               ACK               ACK               ACK               
+8ce139c3          ACK               ACK               ACK               ACK               
+0ac2f192          ACK               ACK               ACK               ACK               
+3cea6d0e          ACK               ACK               ACK               ACK               
+50a7eeaf          ACK               ACK               ACK               ACK               
+10ce33ea          ACK               ACK               ACK               ACK               
+
+=== Tổng hợp theo subscriber ===
+finance-sub       nhận 10/10  ACK=10 FAILED=0 REJECTED=0 redelivered=0
+notification-sub  nhận 10/10  ACK=10 FAILED=0 REJECTED=0 redelivered=0
+analytics-sub     nhận 10/10  ACK=10 FAILED=0 REJECTED=0 redelivered=0
+audit-sub         nhận 10/10  ACK=10 FAILED=0 REJECTED=0 redelivered=0
+
+=== Dead Letter Queue của từng subscriber ===
+q.finance.student-enrolled         chờ=0  DLQ=0
+q.notification.student-enrolled    chờ=0  DLQ=0
+q.analytics.student-enrolled       chờ=0  DLQ=0
+q.audit.student-enrolled           chờ=0  DLQ=0
+
+=== KẾT LUẬN ===
+PASS: 4 subscriber đều nhận đủ bản sao của mọi sự kiện phát ra sau khi đăng ký.

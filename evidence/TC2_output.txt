@@ -1,0 +1,22 @@
+[publisher] Xong: 20 đã xác nhận, 0 không có queue nhận
+
+=== 1. Phân bố tải theo worker ===
+Worker | ACK | DUPLICATE | REJECTED | FAILED | CRASH
+W1     |   2 |         0 |        0 |      0 |     1
+W2     |   9 |         0 |        0 |      0 |     0
+W3     |   9 |         0 |        0 |      0 |     0
+
+=== 2. Mỗi event_id được xử lý thành công bởi đúng 1 worker ===
+Đã publish: 20 (20 hợp lệ, 0 hỏng)
+Event hợp lệ được xử lý đúng 1 lần: 20/20
+Sổ học phí: 20 dòng cho 20 event
+
+=== 3. Message được giao lại (redelivered) ===
+8898a3d9  lần đầu: W1 CRASH  → giao lại cho W2: ACK
+
+=== 4. Dead Letter Queue ===
+finance.dlq: 0 message (mong đợi 0)
+finance.enrollment.tasks: còn 0 message chờ
+
+=== KẾT LUẬN ===
+PASS: mỗi event hợp lệ được đúng 1 worker xử lý thành công, event hỏng nằm trong DLQ, không mất event nào.

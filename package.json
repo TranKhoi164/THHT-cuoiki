@@ -1,0 +1,34 @@
+{
+  "name": "thht-chu-de-07",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Chủ đề 07 – Tích hợp theo mô hình Message Queue và Publish/Subscribe (RabbitMQ + TypeScript)",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "gen-data": "tsx src/data/generate-students.ts",
+    "setup": "tsx src/scripts/setup.ts",
+    "reset": "tsx src/scripts/reset.ts",
+    "publish": "tsx src/publisher/academic-publisher.ts",
+    "worker": "tsx src/scenario1-workqueue/finance-worker.ts",
+    "verify1": "tsx src/scenario1-workqueue/verify-scenario1.ts",
+    "sub:finance": "tsx src/scenario2-pubsub/finance-sub.ts",
+    "sub:notification": "tsx src/scenario2-pubsub/notification-sub.ts",
+    "sub:analytics": "tsx src/scenario2-pubsub/analytics-sub.ts",
+    "sub:audit": "tsx src/scenario2-pubsub/audit-sub.ts",
+    "verify2": "tsx src/scenario2-pubsub/verify-scenario2.ts",
+    "hash:save": "tsx src/scripts/hash-publisher.ts --save",
+    "hash:check": "tsx src/scripts/hash-publisher.ts --check"
+  },
+  "dependencies": {
+    "@faker-js/faker": "^10.6.0",
+    "amqplib": "^2.4.3",
+    "dotenv": "^18.0.10",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

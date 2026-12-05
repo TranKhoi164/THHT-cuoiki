@@ -1,0 +1,33 @@
+--- broker STOP ---
+--- broker START ---
+04:59:55.973 workqueue PUBLISH_RETRY abce7694  Channel closed
+[publisher] Kết nối thất bại lần 1/30: Socket closed abruptly during opening handshake. Thử lại sau 2000 ms
+[publisher] Kết nối thất bại lần 2/30: ECONNREFUSED. Thử lại sau 2000 ms
+[publisher] Kết nối thất bại lần 3/30: ECONNREFUSED. Thử lại sau 2000 ms
+[publisher] Kết nối thất bại lần 4/30: ECONNREFUSED. Thử lại sau 2000 ms
+[publisher] Kết nối thất bại lần 5/30: ECONNREFUSED. Thử lại sau 2000 ms
+[publisher] Kết nối thất bại lần 6/30: ECONNREFUSED. Thử lại sau 2000 ms
+[publisher] Kết nối thất bại lần 7/30: Socket closed abruptly during opening handshake. Thử lại sau 2000 ms
+[publisher] Kết nối thất bại lần 8/30: Socket closed abruptly during opening handshake. Thử lại sau 2000 ms
+[publisher] Xong: 30 đã xác nhận, 0 không có queue nhận
+--- W1 sau khi broker tắt:
+[finance-worker W1] MẤT KẾT NỐI RabbitMQ → thoát. Message chưa ack sẽ được giao lại khi chạy lại consumer.
+
+=== 1. Phân bố tải theo worker ===
+Worker | ACK | DUPLICATE | REJECTED | FAILED | CRASH
+W1     |  30 |         0 |        0 |      0 |     0
+
+=== 2. Mỗi event_id được xử lý thành công bởi đúng 1 worker ===
+Đã publish: 30 (30 hợp lệ, 0 hỏng)
+Event hợp lệ được xử lý đúng 1 lần: 30/30
+Sổ học phí: 30 dòng cho 30 event
+
+=== 3. Message được giao lại (redelivered) ===
+ea432fe3  lần đầu: worker trước mất kết nối trước khi ack  → giao lại cho W1: ACK
+
+=== 4. Dead Letter Queue ===
+finance.dlq: 0 message (mong đợi 0)
+finance.enrollment.tasks: còn 0 message chờ
+
+=== KẾT LUẬN ===
+PASS: mỗi event hợp lệ được đúng 1 worker xử lý thành công, event hỏng nằm trong DLQ, không mất event nào.

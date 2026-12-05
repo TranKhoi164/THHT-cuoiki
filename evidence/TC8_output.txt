@@ -1,0 +1,27 @@
+[publisher] Xong: 10 đã xác nhận, 0 không có queue nhận
+
+=== Ma trận event_id × subscriber ===
+event_id          finance-sub       notification-sub  analytics-sub     
+0e8a2475          ACK               ACK               ACK               
+2a4c8956          ACK               ACK               ACK               
+c24e3923          ACK               ACK               FAILED            
+e0556e13          ACK               ACK               ACK               
+00a32821          ACK               ACK               ACK               
+c510703b          ACK               ACK               ACK               
+809ee7e1          ACK               ACK               ACK               
+23416eb8          ACK               ACK               ACK               
+d3950d77          ACK               ACK               ACK               
+fbaae6f6          ACK               ACK               ACK               
+
+=== Tổng hợp theo subscriber ===
+finance-sub       nhận 10/10  ACK=10 FAILED=0 REJECTED=0 redelivered=0
+notification-sub  nhận 10/10  ACK=10 FAILED=0 REJECTED=0 redelivered=0
+analytics-sub     nhận 10/10  ACK=9 FAILED=1 REJECTED=0 redelivered=0
+
+=== Dead Letter Queue của từng subscriber ===
+q.finance.student-enrolled         chờ=0  DLQ=0
+q.notification.student-enrolled    chờ=0  DLQ=0
+q.analytics.student-enrolled       chờ=0  DLQ=1
+
+=== KẾT LUẬN ===
+PASS: 3 subscriber đều nhận đủ bản sao của mọi sự kiện phát ra sau khi đăng ký.
